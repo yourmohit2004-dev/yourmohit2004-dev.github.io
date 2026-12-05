@@ -248,35 +248,48 @@ h1 { font-size: clamp(3.5rem, 11vw, 8.5rem); line-height: .9; letter-spacing: -.
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 1.5rem 1rem;
+  padding: 1.75rem 1.25rem;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 14px;
   border-top: 4px solid var(--g);
   transition: transform .2s, box-shadow .2s;
+  min-height: 160px;
 }
 .contact-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 24px rgb(16 27 51 / .08);
+  box-shadow: 0 16px 32px rgb(16 27 51 / .1);
 }
 .contact-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
   background: var(--mist);
   color: var(--g);
-  margin-bottom: .75rem;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+.contact-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 .contact-details h4 {
-  font-size: .85rem;
-  font-weight: 600;
+  font-size: .75rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: .05em;
+  letter-spacing: .08em;
   color: var(--slate);
-  margin-bottom: .4rem;
+  margin-bottom: .5rem;
+  line-height: 1.2;
 }
 .contact-details p,
 .contact-details a {
@@ -285,10 +298,57 @@ h1 { font-size: clamp(3.5rem, 11vw, 8.5rem); line-height: .9; letter-spacing: -.
   color: var(--ink);
   text-decoration: none;
   margin: 0;
+  line-height: 1.4;
+  word-break: break-word;
   transition: color .2s;
 }
 .contact-details a:hover {
   color: var(--g);
+}
+
+/* Responsive adjustments for contact cards */
+@media (max-width: 1100px) {
+  .contact-info {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .contact-card {
+    min-height: 140px;
+    padding: 1.5rem 1rem;
+  }
+}
+@media (max-width: 640px) {
+  .contact-info {
+    grid-template-columns: 1fr;
+  }
+  .contact-card {
+    min-height: auto;
+    flex-direction: row;
+    text-align: left;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+  }
+  .contact-icon {
+    margin-bottom: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+  }
+  .contact-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .contact-details {
+    align-items: flex-start;
+    flex: 1;
+  }
+  .contact-details h4 {
+    font-size: .7rem;
+    margin-bottom: .3rem;
+  }
+  .contact-details p,
+  .contact-details a {
+    font-size: .9rem;
+  }
 }
 
 .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 2rem 2.5rem; }
